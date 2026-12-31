@@ -1,0 +1,6 @@
+{
+  "name": "For My Sister — New Year 2027",
+  "description": "A private Christmas and New Year 2027 gift website featuring a password-protected midnight countdown, an interactive Christmas tree hung with cherished photos, and a heartfelt English holiday letter.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
