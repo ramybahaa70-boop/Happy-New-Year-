@@ -94,7 +94,7 @@ export function ChristmasTree({
         }`}
         style={{
           background:
-            'radial-gradient(ellipse at 50% 48%, rgba(230, 173, 58, 0.24) 0%, rgba(194, 59, 82, 0.22) 42%, transparent 74%)',
+            'radial-gradient(ellipse at 50% 48%, rgba(230, 173, 58, 0.2) 0%, rgba(30, 86, 66, 0.22) 45%, transparent 74%)',
         }}
       />
 

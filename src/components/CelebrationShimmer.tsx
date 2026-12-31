@@ -6,7 +6,7 @@ interface CelebrationShimmerProps {
 
 export function CelebrationShimmer({ active }: CelebrationShimmerProps) {
   const pieces = useMemo(() => {
-    const colors = ['#e6ad3a', '#f2a2b3', '#faf4ec', '#c93c54', '#f7d88b'];
+    const colors = ['#e6ad3a', '#faf4e8', '#f5d382', '#9e2a35', '#c8d6d0'];
     return Array.from({ length: 42 }, (_, idx) => ({
       id: idx,
       left: `${(idx * 2.4 + (idx % 5) * 3.1) % 100}%`,

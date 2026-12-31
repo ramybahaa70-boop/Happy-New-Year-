@@ -80,15 +80,15 @@ export function PhotoManagerDrawer({
       onClick={onClose}
     >
       <aside
-        className="ts-scroll flex h-full w-full max-w-lg flex-col overflow-y-auto border-l border-[#f2a2b3]/20 bg-[#1e0d13] text-[#faf4ec] shadow-2xl"
+        className="ts-scroll flex h-full w-full max-w-lg flex-col overflow-y-auto border-l border-[#e6ad3a]/20 bg-[#0f191c] text-[#f4f1ea] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#f2a2b3]/15 bg-[#1e0d13]/95 px-6 py-4 backdrop-blur-sm">
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/10 bg-[#0f191c]/95 px-6 py-4 backdrop-blur-sm">
           <div>
-            <h2 className="font-display text-2xl font-semibold text-[#faf4ec]">
+            <h2 className="font-display text-2xl font-semibold text-[#faf4e8]">
               Manage Tree Photos
             </h2>
-            <p className="text-xs text-[#ecd6dc]/75">
+            <p className="text-xs text-[#c7bfb0]/75">
               Upload your own photos and edit ornament titles right on this device.
             </p>
           </div>
@@ -116,13 +116,13 @@ export function PhotoManagerDrawer({
                 key={mem.id}
                 className={`rounded-xl border p-4 transition-colors ${
                   isFocused
-                    ? 'border-[#e6ad3a]/70 bg-[#311620]'
-                    : 'border-[#f2a2b3]/12 bg-[#261118]'
+                    ? 'border-[#e6ad3a]/70 bg-[#162529]'
+                    : 'border-white/10 bg-[#121e21]'
                 }`}
               >
                 <div className="flex gap-4">
                   {/* Thumbnail */}
-                  <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-[#160a0e]">
+                  <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-[#0b1214]">
                     {mem.imageUrl || mem.posterUrl ? (
                       <img
                         src={mem.imageUrl || mem.posterUrl}
@@ -185,7 +185,7 @@ export function PhotoManagerDrawer({
                       onChange={(e) => onUpdateMemory(mem.id, { title: e.target.value })}
                       placeholder="Memory title"
                       aria-label={`Title for ornament ${mem.slotLabel}`}
-                      className="w-full rounded-md border border-[#f2a2b3]/15 bg-[#160a0e] px-3 py-1.5 text-sm text-[#faf4ec] placeholder:text-[#c7a9b2]/60 focus:border-[#f2a2b3] focus:outline-none"
+                      className="w-full rounded-md border border-white/10 bg-[#0b1214] px-3 py-1.5 text-sm text-[#faf4e8] placeholder:text-[#8f897d] focus:border-[#e6ad3a] focus:outline-none"
                     />
                     <input
                       type="text"
@@ -193,7 +193,7 @@ export function PhotoManagerDrawer({
                       onChange={(e) => onUpdateMemory(mem.id, { date: e.target.value })}
                       placeholder="Date or label"
                       aria-label={`Date for ornament ${mem.slotLabel}`}
-                      className="w-full rounded-md border border-[#f2a2b3]/15 bg-[#160a0e] px-3 py-1.5 text-xs text-[#ecd6dc] placeholder:text-[#c7a9b2]/60 focus:border-[#f2a2b3] focus:outline-none"
+                      className="w-full rounded-md border border-white/10 bg-[#0b1214] px-3 py-1.5 text-xs text-[#d7d1c5] placeholder:text-[#8f897d] focus:border-[#e6ad3a] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -204,18 +204,18 @@ export function PhotoManagerDrawer({
                   rows={2}
                   placeholder="Write a short memory caption..."
                   aria-label={`Caption for ornament ${mem.slotLabel}`}
-                  className="mt-3 w-full resize-none rounded-md border border-[#f2a2b3]/15 bg-[#160a0e] px-3 py-2 text-xs leading-relaxed text-[#ecd6dc] placeholder:text-[#c7a9b2]/60 focus:border-[#f2a2b3] focus:outline-none"
+                  className="mt-3 w-full resize-none rounded-md border border-white/10 bg-[#0b1214] px-3 py-2 text-xs leading-relaxed text-[#d7d1c5] placeholder:text-[#8f897d] focus:border-[#e6ad3a] focus:outline-none"
                 />
               </div>
             );
           })}
         </div>
 
-        <div className="sticky bottom-0 flex items-center justify-between border-t border-[#f2a2b3]/15 bg-[#1e0d13]/95 px-6 py-4">
+        <div className="sticky bottom-0 flex items-center justify-between border-t border-white/10 bg-[#0f191c]/95 px-6 py-4">
           <button
             type="button"
             onClick={onResetAll}
-            className="inline-flex items-center gap-1.5 text-xs text-[#ecd6dc]/80 transition-colors hover:text-[#faf4ec]"
+            className="inline-flex items-center gap-1.5 text-xs text-[#c7bfb0]/80 transition-colors hover:text-[#faf4e8]"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Reset defaults</span>
@@ -223,7 +223,7 @@ export function PhotoManagerDrawer({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg bg-gradient-to-r from-[#b83249] to-[#d04960] px-5 py-2 text-xs font-semibold text-[#faf4ec] transition-all hover:from-[#c73952] hover:to-[#dc556c]"
+            className="rounded-lg bg-[#e6ad3a] px-5 py-2 text-xs font-semibold text-[#111516] transition-colors hover:bg-[#f0bc52]"
           >
             Done
           </button>

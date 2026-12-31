@@ -70,7 +70,7 @@ export function PhotoLightbox({
         </div>
 
         {/* Framed Photo or Video */}
-        <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-md bg-[#160a0e] sm:aspect-square sm:max-h-[58vh]">
+        <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-md bg-[#0e1719] sm:aspect-square sm:max-h-[58vh]">
           {memory.videoUrl ? (
             <video
               key={memory.videoUrl}
