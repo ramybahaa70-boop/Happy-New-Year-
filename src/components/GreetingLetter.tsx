@@ -26,7 +26,7 @@ export function GreetingLetter() {
             {GREETING_LETTER.date}
           </p>
           <p className="relative z-10 mt-3 font-letter text-2xl font-semibold italic text-[#231d17] sm:text-3xl">
-            For My Dearest Sister
+            For My Dearest Love
           </p>
 
           {/* Crimson Wax Seal Button */}

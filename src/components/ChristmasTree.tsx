@@ -1,4 +1,4 @@
-import { Plus, Snowflake, Star, Trees, Bell } from 'lucide-react';
+import { Play, Plus, Snowflake, Star, Trees, Bell } from 'lucide-react';
 import type { TreeMemory } from '../data/memories';
 
 export type LightMode = 'twinkle' | 'steady' | 'off';
@@ -94,7 +94,7 @@ export function ChristmasTree({
         }`}
         style={{
           background:
-            'radial-gradient(ellipse at 50% 48%, rgba(230, 173, 58, 0.22) 0%, rgba(29, 77, 62, 0.26) 42%, transparent 74%)',
+            'radial-gradient(ellipse at 50% 48%, rgba(230, 173, 58, 0.24) 0%, rgba(194, 59, 82, 0.22) 42%, transparent 74%)',
         }}
       />
 
@@ -285,7 +285,7 @@ export function ChristmasTree({
               : mem.ribbonColor === 'ivory'
                 ? 'bg-[#e6decb]'
                 : 'bg-[#e6ad3a]';
-          const hasPhoto = Boolean(mem.imageUrl);
+          const hasMedia = Boolean(mem.imageUrl || mem.videoUrl);
 
           return (
             <div
@@ -299,8 +299,8 @@ export function ChristmasTree({
             >
               <button
                 type="button"
-                onClick={() => (hasPhoto ? onSelectMemory(mem) : onQuickUpload(mem.id))}
-                aria-label={hasPhoto ? `Open memory: ${mem.title}` : `Add photo for ${mem.title}`}
+                onClick={() => (hasMedia ? onSelectMemory(mem) : onQuickUpload(mem.id))}
+                aria-label={hasMedia ? `Open memory: ${mem.title}` : `Add photo for ${mem.title}`}
                 className="group relative flex flex-col items-center focus-visible:outline-none"
                 style={{ transform: `rotate(${mem.tilt}deg)` }}
               >
@@ -314,7 +314,27 @@ export function ChristmasTree({
                 {/* Polaroid Frame */}
                 <div className="relative w-[68px] rounded-[4px] bg-[#faf4e8] p-1 pb-2.5 shadow-[0_10px_28px_rgba(0,0,0,0.52)] transition-transform duration-200 ease-out group-hover:-translate-y-1 group-hover:scale-110 group-focus-visible:ring-2 group-focus-visible:ring-[#e6ad3a] sm:w-[96px] sm:p-1.5 sm:pb-3.5 md:w-[108px]">
                   <div className="relative aspect-square w-full overflow-hidden rounded-[2px] bg-[#162225]">
-                    {hasPhoto && mem.imageUrl ? (
+                    {mem.videoUrl ? (
+                      <>
+                        <video
+                          src={mem.videoUrl}
+                          poster={mem.posterUrl}
+                          muted
+                          loop
+                          playsInline
+                          autoPlay
+                          preload="metadata"
+                          style={{ objectPosition: mem.objectPosition ?? 'center' }}
+                          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
+                        <span
+                          aria-hidden="true"
+                          className="absolute right-1 bottom-1 flex h-4 w-4 items-center justify-center rounded-full bg-black/60 text-[#faf4e8] sm:h-5 sm:w-5"
+                        >
+                          <Play className="h-2 w-2 fill-current sm:h-2.5 sm:w-2.5" />
+                        </span>
+                      </>
+                    ) : mem.imageUrl ? (
                       <img
                         src={mem.imageUrl}
                         alt={mem.title}
@@ -333,7 +353,7 @@ export function ChristmasTree({
                     )}
                   </div>
                   <p className="mt-1 truncate text-center font-letter text-[9px] font-semibold leading-none text-[#231d17] sm:mt-1.5 sm:text-[11px]">
-                    {hasPhoto ? mem.title : `Slot ${mem.slotLabel}`}
+                    {hasMedia ? mem.title : `Slot ${mem.slotLabel}`}
                   </p>
                 </div>
               </button>

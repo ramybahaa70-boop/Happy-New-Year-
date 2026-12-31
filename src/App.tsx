@@ -4,8 +4,10 @@ import { CelebrationShimmer } from './components/CelebrationShimmer';
 import { ChristmasTree, type LightMode } from './components/ChristmasTree';
 import { GreetingLetter } from './components/GreetingLetter';
 import { LockGate } from './components/LockGate';
+import { NewYearWishSection } from './components/NewYearWishSection';
 import { PhotoLightbox } from './components/PhotoLightbox';
 import { PhotoManagerDrawer } from './components/PhotoManagerDrawer';
+import { SandySecretVideo } from './components/SandySecretVideo';
 import { SnowfallCanvas } from './components/SnowfallCanvas';
 import { VinylRecordPlayer } from './components/VinylRecordPlayer';
 import {
@@ -32,6 +34,8 @@ function loadInitialMemories(): TreeMemory[] {
       ribbonColor: DEFAULT_MEMORIES[idx].ribbonColor,
       motif: DEFAULT_MEMORIES[idx].motif,
       objectPosition: item.objectPosition ?? DEFAULT_MEMORIES[idx].objectPosition,
+      videoUrl: item.imageUrl ? undefined : (item.videoUrl ?? DEFAULT_MEMORIES[idx].videoUrl),
+      posterUrl: item.imageUrl ? undefined : (item.posterUrl ?? DEFAULT_MEMORIES[idx].posterUrl),
     }));
   } catch {
     return DEFAULT_MEMORIES;
@@ -41,8 +45,7 @@ function loadInitialMemories(): TreeMemory[] {
 export default function App() {
   const [unlocked, setUnlocked] = useState<boolean>(() => {
     try {
-      const isMidnightReached = Date.now() >= GIFT_CONFIG.unlockDate.getTime();
-      return isMidnightReached && sessionStorage.getItem(UNLOCK_STORAGE_KEY) === 'true';
+      return sessionStorage.getItem(UNLOCK_STORAGE_KEY) === 'true';
     } catch {
       return false;
     }
@@ -68,7 +71,6 @@ export default function App() {
   };
 
   const handleUnlock = () => {
-    if (Date.now() < GIFT_CONFIG.unlockDate.getTime()) return;
     setUnlocked(true);
     setCelebrating(true);
     try {
@@ -109,10 +111,10 @@ export default function App() {
     setDrawerOpen(true);
   };
 
-  const filledCount = memories.filter((m) => Boolean(m.imageUrl)).length;
+  const filledCount = memories.filter((m) => Boolean(m.imageUrl || m.videoUrl)).length;
 
   return (
-    <div className="relative min-h-screen bg-[#0b1214] text-[#f4f1ea]">
+    <div className="relative min-h-screen bg-[#160a0e] text-[#faf4ec]">
       <SnowfallCanvas intensity={unlocked ? 'subtle' : 'normal'} />
       <CelebrationShimmer active={celebrating} />
 
@@ -121,13 +123,13 @@ export default function App() {
       ) : (
         <>
           {/* Clean 3-zone Top Bar Contract */}
-          <header className="sticky top-0 z-30 border-b border-white/10 bg-[#0b1214]/88 backdrop-blur-md">
+          <header className="sticky top-0 z-30 border-b border-[#f2a2b3]/15 bg-[#160a0e]/88 backdrop-blur-md">
             <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-5 py-3.5 sm:px-8">
               <a
                 href="#top"
                 className="font-display text-xl font-semibold tracking-tight text-[#faf4e8] whitespace-nowrap shrink-0 sm:text-2xl"
               >
-                For My Sister
+                For My Love
               </a>
 
               <nav
@@ -188,7 +190,7 @@ export default function App() {
               {/* Soft background ambient texture */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_18%,rgba(230,173,58,0.11),transparent_58%)]"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_18%,rgba(194,59,82,0.2),rgba(230,173,58,0.08)_38%,transparent_64%)]"
               />
 
               <div className="relative mx-auto max-w-5xl text-center">
@@ -213,7 +215,7 @@ export default function App() {
                   <div
                     role="group"
                     aria-label="Tree light mode"
-                    className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-[#121d20] p-1"
+                    className="inline-flex items-center gap-1 rounded-lg border border-[#f2a2b3]/20 bg-[#231016] p-1"
                   >
                     {(['twinkle', 'steady', 'off'] as LightMode[]).map((mode) => (
                       <button
@@ -222,8 +224,8 @@ export default function App() {
                         onClick={() => setLightMode(mode)}
                         className={`rounded-md px-3.5 py-1.5 text-xs font-medium capitalize transition-colors whitespace-nowrap shrink-0 ${
                           lightMode === mode
-                            ? 'bg-[#e6ad3a] text-[#111516]'
-                            : 'text-[#d7d1c5]/80 hover:text-[#faf4e8]'
+                            ? 'bg-[#b83249] text-[#faf4ec]'
+                            : 'text-[#e6d5d8]/80 hover:text-[#faf4ec]'
                         }`}
                       >
                         {mode === 'twinkle' ? 'Twinkle' : mode === 'steady' ? 'Steady' : 'Lights Off'}
@@ -234,7 +236,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => openManagerFor(null)}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#e6ad3a]/30 bg-[#121d20] px-4 py-2 text-xs font-medium text-[#faf4e8] transition-colors hover:border-[#e6ad3a] hover:bg-[#18272b] whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#f2a2b3]/30 bg-[#231016] px-4 py-2 text-xs font-medium text-[#faf4ec] transition-colors hover:border-[#e6ad3a] hover:bg-[#2f151e] whitespace-nowrap shrink-0"
                   >
                     <ImagePlus className="h-3.5 w-3.5 text-[#e6ad3a]" aria-hidden="true" />
                     <span>Manage Photos ({filledCount}/8)</span>
@@ -252,7 +254,7 @@ export default function App() {
                 </div>
 
                 <p className="mt-6 text-xs text-[#c7bfb0]/70">
-                  Tap any ornament on the tree to open its memory or hang a new photo.
+                  Tap any ornament on the tree to watch a video or view a photo full-size.
                 </p>
               </div>
             </section>
@@ -270,8 +272,20 @@ export default function App() {
             {/* Hairline divider */}
             <div className="mx-auto max-w-5xl border-t border-white/10" />
 
+            {/* Standalone Silent New Year Wish Video */}
+            <NewYearWishSection />
+
+            {/* Hairline divider */}
+            <div className="mx-auto max-w-5xl border-t border-white/10" />
+
             {/* English Christmas & New Year Greeting Letter */}
             <GreetingLetter />
+
+            {/* Hairline divider */}
+            <div className="mx-auto max-w-5xl border-t border-white/10" />
+
+            {/* Locked Secret Video for Sandy */}
+            <SandySecretVideo />
           </main>
 
           {/* Quiet Footer */}
@@ -280,8 +294,8 @@ export default function App() {
               <p>Made with love for Christmas &amp; New Year 2027</p>
               <div className="flex items-center gap-6">
                 <a
-                  href="/For_My_Sister_2027.pdf"
-                  download="For_My_Sister_2027.pdf"
+                  href="/For_My_Love_2027.pdf"
+                  download="For_My_Love_2027.pdf"
                   className="transition-colors hover:text-[#faf4e8]"
                 >
                   Download PDF Card

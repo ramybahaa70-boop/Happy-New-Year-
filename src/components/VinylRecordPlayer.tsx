@@ -258,7 +258,7 @@ export function VinylRecordPlayer({
       </div>
 
       {/* Tactile Turntable Card */}
-      <div className="relative mx-auto flex flex-col items-center gap-10 rounded-2xl border border-[#e6ad3a]/20 bg-[#121d20] p-7 shadow-[0_24px_70px_rgba(0,0,0,0.45)] sm:flex-row sm:gap-12 sm:p-10">
+      <div className="relative mx-auto flex flex-col items-center gap-10 rounded-2xl border border-[#f2a2b3]/22 bg-[#231016] p-7 shadow-[0_24px_70px_rgba(0,0,0,0.48)] sm:flex-row sm:gap-12 sm:p-10">
         {/* Hidden real YouTube IFrame container (200x200 so browser playback works reliably) */}
         <div
           aria-hidden="true"
@@ -272,7 +272,7 @@ export function VinylRecordPlayer({
           {/* Subtle platter rim glow */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 rounded-full border border-white/10 bg-[#0b1214] shadow-[inset_0_0_24px_rgba(0,0,0,0.75)]"
+            className="absolute inset-0 rounded-full border border-[#f2a2b3]/15 bg-[#15090d] shadow-[inset_0_0_24px_rgba(0,0,0,0.8)]"
           />
 
           {/* Clicking the record itself toggles play/pause */}

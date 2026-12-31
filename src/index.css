@@ -11,10 +11,10 @@
   --color-slateborder: #232f42;
   --color-gold: #e6ad3a;
   --color-gold-deep: #c99124;
-  --color-pine: #0b1214;
-  --color-pine-surface: #121d20;
-  --color-crimson: #9e2a35;
-  --color-ivory: #faf4e8;
+  --color-pine: #160a0e;
+  --color-pine-surface: #221016;
+  --color-crimson: #b83249;
+  --color-ivory: #faf4ec;
 }
 
 @layer base {
@@ -25,8 +25,8 @@
     font-family: var(--font-sans);
     overflow-x: hidden;
     scroll-behavior: smooth;
-    background-color: #0b1214;
-    color: #f4f1ea;
+    background-color: #160a0e;
+    color: #faf4ec;
   }
 
   button,

@@ -69,9 +69,20 @@ export function PhotoLightbox({
           </button>
         </div>
 
-        {/* Framed Photo */}
-        <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-md bg-[#0e1719] sm:aspect-square sm:max-h-[58vh]">
-          {memory.imageUrl ? (
+        {/* Framed Photo or Video */}
+        <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-md bg-[#160a0e] sm:aspect-square sm:max-h-[58vh]">
+          {memory.videoUrl ? (
+            <video
+              key={memory.videoUrl}
+              src={memory.videoUrl}
+              poster={memory.posterUrl}
+              controls
+              autoPlay
+              loop
+              playsInline
+              className="h-full w-full object-contain"
+            />
+          ) : memory.imageUrl ? (
             <img
               src={memory.imageUrl}
               alt={memory.title}
@@ -131,7 +142,7 @@ export function PhotoLightbox({
             className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#1d1916]/15 px-3.5 py-2 text-xs font-medium text-[#1d1916] transition-colors hover:bg-[#1d1916]/5 whitespace-nowrap"
           >
             <ImagePlus className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{memory.imageUrl ? 'Replace photo' : 'Upload photo'}</span>
+            <span>{memory.imageUrl || memory.videoUrl ? 'Replace media' : 'Upload photo'}</span>
           </button>
         </div>
       </div>
